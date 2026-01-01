@@ -1,0 +1,289 @@
+/* =========================
+   기본 리셋 & 전역 설정
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  font-family: 'Noto Sans KR', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* =========================
+   앱 전체 컨테이너
+========================= */
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 480px;      /* 모바일 기준 */
+  margin: 0 auto;
+  background: #111;
+  overflow: hidden;
+}
+
+/* =========================
+   공통 화면 레이아웃
+========================= */
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* =========================
+   타이틀 화면
+========================= */
+
+#screen-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  background: #111;
+}
+
+#title-logo {
+  width: 80%;
+  max-width: 320px;
+}
+
+#btn-start {
+  padding: 14px 36px;
+  font-size: 18px;
+  font-weight: 700;
+  background: #ffffff;
+  color: #111;
+  border-radius: 999px;
+}
+
+#btn-start:active {
+  transform: scale(0.96);
+}
+
+/* =========================
+   컷씬 / 텍스트 연출
+========================= */
+
+#screen-cutscene {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+  background: #000;
+}
+
+.cutscene-text {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* =========================
+   맵 화면
+========================= */
+
+#screen-map {
+  background: #000;
+}
+
+#map-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+/* 상점 아이콘 컨테이너 */
+.shop {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+}
+
+.shop img {
+  width: 100%;
+  height: 100%;
+}
+
+.shop.used {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+/* =========================
+   전투 화면
+========================= */
+
+#screen-battle {
+  display: flex;
+  flex-direction: column;
+  background: #111;
+}
+
+/* 멤버 스탠딩 영역 */
+#battle-member {
+  flex: 0 0 55%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#battle-member img {
+  max-height: 90%;
+}
+
+/* 게이지 영역 */
+#battle-gauges {
+  padding: 12px 16px;
+}
+
+.gauge {
+  margin-bottom: 8px;
+}
+
+.gauge-label {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.gauge-bar {
+  position: relative;
+  height: 10px;
+  background: #333;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.gauge-fill {
+  height: 100%;
+  background: #6ee7b7;
+  width: 50%;
+  transition: width 0.3s ease;
+}
+
+.gauge.enemy .gauge-fill {
+  background: #93c5fd;
+}
+
+.gauge-value {
+  position: absolute;
+  right: 8px;
+  top: -18px;
+  font-size: 12px;
+}
+
+/* =========================
+   로그 영역
+========================= */
+
+#battle-log {
+  padding: 8px 16px;
+  min-height: 48px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* =========================
+   기술 버튼 영역
+========================= */
+
+#battle-actions {
+  margin-top: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.action-btn {
+  width: 100%;
+  padding: 14px 12px;
+  font-size: 15px;
+  font-weight: 600;
+  background: #222;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.action-btn:active {
+  transform: scale(0.97);
+  background: #333;
+}
+
+/* =========================
+   결과 / 메시지 오버레이
+========================= */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-box {
+  background: #111;
+  padding: 24px;
+  border-radius: 16px;
+  font-size: 16px;
+}
+
+/* =========================
+   간단한 페이드 애니메이션
+========================= */
+
+.fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.fade-out {
+  animation: fadeOut 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>헤이맨을 찾아라!</title>
+
+  <!-- (선택) 폰트: 네가 이미 로컬 폰트 넣었으면 이 줄은 지워도 됨 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <!-- 너가 만든 style.css 연결 -->
+  <link rel="stylesheet" href="./style.css" />
+
+  <style>
+    /* game.js가 최소 UI를 만들지만,
+       index.html에서도 기본 안전장치(풀스크린, 배경색 등)만 세팅 */
+    html, body { height: 100%; margin: 0; }
+    body { background: #000; overflow: hidden; }
+    /* 모바일에서 탭 하이라이트 제거(선택) */
+    * { -webkit-tap-highlight-color: transparent; }
+  </style>
+</head>
+
+<body>
+  <noscript>이 게임을 실행하려면 JavaScript가 필요합니다.</noscript>
+
+  <!-- game.js가 #app을 자동으로 생성해서 body에 붙임 -->
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
